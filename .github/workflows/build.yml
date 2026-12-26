@@ -1,13 +1,11 @@
-name: Build RustDesk
+name: Build RustDesk Android ARM64
 
 on:
-  push:
-    branches: ["**"]
   workflow_dispatch:
 
-concurrency:
-  group: rustdesk-release
-  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
 
 jobs:
   check-android-signing:
@@ -24,7 +22,8 @@ jobs:
   run-flutter-nightly-build:
     needs: check-android-signing
     permissions:
-      contents: write
+      contents: read
+      actions: read
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:
